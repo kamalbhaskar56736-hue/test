@@ -1,0 +1,9 @@
+body
+
+.box{
+    display:flex;
+    width:200px;
+    border:2px solid black;
+    height: 200px;
+    
+}
