@@ -1,9 +1,12 @@
-body
+body{
+    background-color:green;
+}
 
-.box{
-    display:flex;
-    width:200px;
-    border:2px solid black;
-    height: 200px;
+#box{
     
+    width:auto;
+    border:2px solid black;
+    height: auto;
+    border-radius:20px;
+  background-color:rgb(7, 246, 250);
 }

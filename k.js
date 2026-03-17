@@ -1,27 +1,29 @@
-  let loader=document.getElementById("loader");
-  let box=document.getElementsByClassName("box");
+let loader = document.getElementById("loader");
+let box = document.getElementById("box");
 
-  async function getData(){
-     
-      try{
-      const response =await fetch("https://jsonplaceholder.typicode.com/todos")
-      const get= response.json();
-      loader.style.display="none"
-      let box = document.createElement("box").innerHTML=`
-     <p>${get.userId}</p>
-     <h1 >${get.tittle}</h1>
-     <p>${get.completed}</p>
-     <p>${get.id}</p>
-     `
-     
-     
-      appendchild(box);
-     
-    }
-    
-    catch(err){
-        console.log("error",err);
-    }
+async function getData() {
+  try {
+    const response = await fetch("https://jsonplaceholder.typicode.com/todos");
+    const get = await response.json();
 
+    loader.style.display = "none";
+
+    get.forEach(function (item) {
+      let card = document.createElement("div");
+      card.innerHTML = `
+      <p>UserId : ${item.userId}</p>
+      <h3>${item.title}</h3>
+      <p>Completed : ${item.completed}</p>
+      <p>ID : ${item.id}</p>
+      <hr>
+     `;
+
+      box.appendChild(card);
+    });
+  } catch (err) {
+    console.log("error", err);
   }
+}
+
+getData();
 
